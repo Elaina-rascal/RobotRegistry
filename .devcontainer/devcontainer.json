@@ -1,0 +1,27 @@
+{
+    "name": "robotreg_pkg",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "main-service",
+    "workspaceFolder": "/root/pkg",
+    // "remoteUser": "Elaina",
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.shell.linux": "zsh"
+            },
+            "extensions": [
+                "cschlosser.doxdocgen",
+                "ms-python.python",
+                "njpwerner.autodocstring",
+                "ms-python.vscode-pylance",
+                "donjayamanne.githistory",
+                "mhutchie.git-graph",
+                "rioj7.command-variable"
+            ]
+        },
+        "jetbrains": {
+            "extensions": []
+        }
+    }
+}
