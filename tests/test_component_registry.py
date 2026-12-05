@@ -16,8 +16,8 @@ class Velocity:
     x: float
 
 
-POSITION = ComponentKey("position", Position)
-VELOCITY = ComponentKey("velocity", Velocity)
+POSITION = ComponentKey(Position)
+VELOCITY = ComponentKey(Velocity)
 
 
 def test_mixed_values_and_instance_isolation() -> None:
@@ -50,10 +50,12 @@ def test_duplicate_requires_explicit_replace() -> None:
     assert robot.get(POSITION) == Position(3.0)
 
 
-def test_dynamic_keys_with_same_name_do_not_collide() -> None:
+def test_keys_for_same_data_type_do_not_collide() -> None:
     robot = ComponentRegistry()
-    plugin_position = ComponentKey("position", Position)
-    plugin_velocity = ComponentKey("position", Velocity)
+    plugin_position = ComponentKey(Position)
+    plugin_velocity = ComponentKey(Velocity)
+    assert POSITION.name == plugin_position.name == "Position"
+    assert plugin_velocity.name == "Velocity"
     robot.reg(POSITION, Position(1.0))
     robot.reg(plugin_position, Position(2.0))
     robot.reg(plugin_velocity, Velocity(3.0))
@@ -75,7 +77,7 @@ def test_remove_and_missing_key() -> None:
 
 
 def test_none_is_a_registered_value() -> None:
-    nothing = ComponentKey("nothing", type(None))
+    nothing = ComponentKey(type(None))
     robot = ComponentRegistry()
     robot.reg(nothing, None)
     assert robot.has(nothing)
@@ -89,11 +91,9 @@ def test_key_is_immutable() -> None:
 
 
 def test_invalid_key_definition() -> None:
-    with pytest.raises(ValueError, match="non-empty"):
-        ComponentKey(" ", Position)
     invalid_class: Any = list[int]
     with pytest.raises(TypeError, match="runtime class"):
-        ComponentKey("invalid", invalid_class)
+        ComponentKey(invalid_class)
 
 
 @pytest.mark.parametrize("method", ["reg", "get", "has", "unregister"])

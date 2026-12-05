@@ -10,7 +10,7 @@ from robot_registry import ComponentKey, ComponentRegistry
 
 def add_battery_plugin(robot: ComponentRegistry) -> ComponentKey[Battery]:
     # A new key can be created and registered at runtime, without changing ComponentRegistry.
-    battery: Final[ComponentKey[Battery]] = ComponentKey("battery", Battery)
+    battery: Final[ComponentKey[Battery]] = ComponentKey(Battery)
     robot.reg(battery, Battery(voltage=24.0, percentage=85.0))
     return battery
 
@@ -22,6 +22,7 @@ def main() -> None:
     robot.reg(JOINT_STATE, JointState(("shoulder", "elbow"), (0.2, 0.5)))
 
     position = robot.get(POSITION)  # Inferred as Position, with x/y/z completion.
+    print("name:", POSITION.name)
     print("Position:", position)
     print("Position.x:", position.x)
     print("Velocity:", robot.get(VELOCITY))

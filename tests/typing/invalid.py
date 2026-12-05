@@ -15,7 +15,7 @@ class Velocity:
     x: float
 
 
-POSITION = ComponentKey("position", Position)
+POSITION = ComponentKey(Position)
 robot = ComponentRegistry()
 
 robot.reg(POSITION, Velocity(1.0))  # EXPECT_ERROR

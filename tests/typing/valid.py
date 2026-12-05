@@ -16,8 +16,8 @@ class Velocity:
     x: float
 
 
-POSITION: Final[ComponentKey[Position]] = ComponentKey("position", Position)
-VELOCITY: Final[ComponentKey[Velocity]] = ComponentKey("velocity", Velocity)
+POSITION: Final[ComponentKey[Position]] = ComponentKey(Position)
+VELOCITY: Final[ComponentKey[Velocity]] = ComponentKey(Velocity)
 
 robot = ComponentRegistry()
 robot.reg(POSITION, Position(1.0))
