@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Final
 
-from robot_registry import ComponentKey, ComponentRegistry
+from robot_registry import ComponentRegistry, ComponentType
 
 
 @dataclass
@@ -16,8 +16,8 @@ class Velocity:
     x: float
 
 
-POSITION: Final[ComponentKey[Position]] = ComponentKey(Position)
-VELOCITY: Final[ComponentKey[Velocity]] = ComponentKey(Velocity)
+POSITION: Final[ComponentType[Position]] = ComponentType(Position)
+VELOCITY: Final[ComponentType[Velocity]] = ComponentType(Velocity)
 
 robot = ComponentRegistry()
 robot.reg(POSITION, Position(1.0))

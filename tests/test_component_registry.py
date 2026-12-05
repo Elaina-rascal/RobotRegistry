@@ -3,7 +3,7 @@ from typing import Any
 
 import pytest
 
-from robot_registry import ComponentKey, ComponentRegistry
+from robot_registry import ComponentRegistry, ComponentType
 
 
 @dataclass(frozen=True)
@@ -16,8 +16,8 @@ class Velocity:
     x: float
 
 
-POSITION = ComponentKey(Position)
-VELOCITY = ComponentKey(Velocity)
+POSITION = ComponentType(Position)
+VELOCITY = ComponentType(Velocity)
 
 
 def test_mixed_values_and_instance_isolation() -> None:
@@ -50,10 +50,10 @@ def test_duplicate_requires_explicit_replace() -> None:
     assert robot.get(POSITION) == Position(3.0)
 
 
-def test_keys_for_same_data_type_do_not_collide() -> None:
+def test_component_types_for_same_data_type_do_not_collide() -> None:
     robot = ComponentRegistry()
-    plugin_position = ComponentKey(Position)
-    plugin_velocity = ComponentKey(Velocity)
+    plugin_position = ComponentType(Position)
+    plugin_velocity = ComponentType(Velocity)
     assert POSITION.name == plugin_position.name == "Position"
     assert plugin_velocity.name == "Velocity"
     robot.reg(POSITION, Position(1.0))
@@ -77,7 +77,7 @@ def test_remove_and_missing_key() -> None:
 
 
 def test_none_is_a_registered_value() -> None:
-    nothing = ComponentKey(type(None))
+    nothing = ComponentType(type(None))
     robot = ComponentRegistry()
     robot.reg(nothing, None)
     assert robot.has(nothing)
@@ -85,21 +85,21 @@ def test_none_is_a_registered_value() -> None:
     assert robot.unregister(nothing) is None
 
 
-def test_key_is_immutable() -> None:
+def test_component_type_is_immutable() -> None:
     with pytest.raises(FrozenInstanceError):
         setattr(POSITION, "data_type", Velocity)
 
 
-def test_invalid_key_definition() -> None:
+def test_invalid_component_type_definition() -> None:
     invalid_class: Any = list[int]
     with pytest.raises(TypeError, match="runtime class"):
-        ComponentKey(invalid_class)
+        ComponentType(invalid_class)
 
 
 @pytest.mark.parametrize("method", ["reg", "get", "has", "unregister"])
-def test_strings_cannot_be_used_as_keys(method: str) -> None:
+def test_strings_cannot_be_used_as_component_types(method: str) -> None:
     robot: Any = ComponentRegistry()
-    with pytest.raises(TypeError, match="key must be a ComponentKey"):
+    with pytest.raises(TypeError, match="component_type must be a ComponentType"):
         if method == "reg":
             robot.reg("position", Position(1.0))
         else:

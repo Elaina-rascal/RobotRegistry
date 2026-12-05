@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-from robot_registry import ComponentKey, ComponentRegistry
+from robot_registry import ComponentRegistry, ComponentType
 
 
 @dataclass
@@ -15,10 +15,10 @@ class Velocity:
     x: float
 
 
-POSITION = ComponentKey(Position)
+POSITION = ComponentType(Position)
 robot = ComponentRegistry()
 
 robot.reg(POSITION, Velocity(1.0))  # EXPECT_ERROR
 wrong: Velocity = robot.get(POSITION)  # EXPECT_ERROR
 robot.reg("position", Position(1.0))  # EXPECT_ERROR
-wide: ComponentKey[object] = POSITION  # EXPECT_ERROR
+wide: ComponentType[object] = POSITION  # EXPECT_ERROR

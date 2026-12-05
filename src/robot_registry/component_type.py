@@ -1,21 +1,21 @@
-"""The association between a registry key and its value type."""
+"""The association between a component type and its data class."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Generic, TypeVar
 
-# Invariance is intentional: ComponentKey[Position] must not widen to ComponentKey[object]
+# Invariance is intentional: ComponentType[Position] must not widen to ComponentType[object]
 # when a caller tries to register a value of an unrelated type.
 T = TypeVar("T")
 
 
 @dataclass(frozen=True, slots=True, eq=False)
-class ComponentKey(Generic[T]):
-    """An immutable, identity-based key bound to one runtime data class.
+class ComponentType(Generic[T]):
+    """An immutable, identity-based component type bound to one runtime data class.
 
-    Define each key once and import it wherever needed. The name is derived
-    from the data class for diagnostics, not lookup: two keys for the same
+    Define each component type once and import it wherever needed. The name is derived
+    from the data class for diagnostics, not lookup: two component types for the same
     class remain distinct.
     Only concrete classes supported by isinstance are accepted, not list[int]
     or other parameterized typing expressions.

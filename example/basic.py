@@ -2,15 +2,16 @@
 
 from typing import Final
 
-from keys import JOINT_STATE, POSITION, VELOCITY
+from component_types import JOINT_STATE, POSITION, VELOCITY
 from models import Battery, JointState, Position, Velocity
 
-from robot_registry import ComponentKey, ComponentRegistry
+from robot_registry import ComponentRegistry, ComponentType
 
 
-def add_battery_plugin(robot: ComponentRegistry) -> ComponentKey[Battery]:
-    # A new key can be created and registered at runtime, without changing ComponentRegistry.
-    battery: Final[ComponentKey[Battery]] = ComponentKey(Battery)
+def add_battery_plugin(robot: ComponentRegistry) -> ComponentType[Battery]:
+    # A new component type can be created and registered at runtime,
+    # without changing ComponentRegistry.
+    battery: Final[ComponentType[Battery]] = ComponentType(Battery)
     robot.reg(battery, Battery(voltage=24.0, percentage=85.0))
     return battery
 
