@@ -2,6 +2,8 @@ services:
   main-service:
     image: elainasuki/other:python_pkgdev
     container_name: robotreg_pkgdev
+    environment:
+      - PYTHONPATH=/root/pkg/src
     volumes:
       - ./..:/root/pkg
     entrypoint: [ "/bin/sh", "-c", "exec sleep infinity" ]
